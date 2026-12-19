@@ -1,0 +1,253 @@
+.file-dialog {
+  width: min(666px, calc(100vw - 24px));
+  height: min(502px, calc(100dvh - 38px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+}
+.file-dialog[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.file-dialog::backdrop {
+  background: #08091c69;
+}
+.file-dialog header,
+.fd-toolbar,
+.fd-path,
+.fd-actions {
+  display: flex;
+  align-items: center;
+}
+.file-dialog header {
+  padding: 10px 12px 4px 17px;
+  gap: 9px;
+}
+.file-dialog header > svg,
+.fd-places button[aria-current='location'] svg,
+.fd-toolbar [aria-pressed='true'] {
+  color: var(--accent);
+}
+.file-dialog h2 {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.file-dialog header button,
+.fd-toolbar,
+.fd-places,
+.fd-entries small,
+.file-dialog label {
+  color: var(--muted);
+}
+.fd-toolbar {
+  padding: 5px 12px 11px;
+  gap: 2px;
+}
+.fd-path {
+  min-width: 0;
+  flex: 1;
+  padding: 2px 4px;
+  margin: 0 6px;
+  border-radius: 6px;
+  background: var(--bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fd-path button {
+  max-width: 210px;
+  display: block;
+  padding: 5px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-path button:last-child {
+  color: var(--ink);
+  font-weight: 550;
+}
+.fd-path svg {
+  color: var(--faint);
+}
+.fd-browser {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+  min-height: 0;
+}
+.fd-places,
+.fd-entries {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  scrollbar-width: thin;
+}
+.fd-places {
+  background: var(--base);
+  border-right: 1px solid var(--line);
+}
+.fd-places button,
+.fd-entries button {
+  width: 100%;
+  justify-content: flex-start;
+  height: 32px;
+  gap: 10px;
+  padding: 0 10px;
+  text-align: left;
+}
+.fd-places button {
+  margin-bottom: 2px;
+}
+.fd-places [aria-current='location'],
+.fd-entries .chosen,
+.fd-entries button:focus-visible {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.fd-entries button > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-entries button > :first-child {
+  width: 17px;
+  text-align: center;
+  color: var(--muted);
+}
+.fd-entries button > b.js {
+  color: var(--orange);
+}
+.fd-entries button > b.css {
+  color: var(--blue);
+}
+.fd-entries button > b.html {
+  color: var(--pink);
+}
+.fd-entries [data-kind='folder'] svg:first-child {
+  color: var(--blue);
+  fill: color-mix(in srgb, currentColor 14%, transparent);
+}
+.fd-entries button svg:last-child {
+  color: var(--faint);
+}
+.fd-entries small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fd-entries p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  gap: 10px;
+  color: var(--muted);
+}
+.fd-entries p svg {
+  color: var(--faint);
+}
+.file-dialog form {
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.file-dialog input {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  width: 100%;
+  user-select: text;
+}
+.file-dialog input:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.fd-actions {
+  grid-column: 1/-1;
+  gap: 8px;
+}
+.fd-actions button {
+  background: var(--raised);
+  padding: 8px 16px;
+  font-weight: 550;
+}
+.fd-actions button[type='submit'] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.fd-actions button:hover {
+  filter: brightness(1.1);
+}
+#fd-error {
+  flex: 1;
+  font-size: 12px;
+  color: var(--pink);
+  overflow-wrap: anywhere;
+  max-height: 3.8em;
+  overflow: auto;
+}
+@media (max-width: 575px) {
+  .fd-path button:not(:last-child) {
+    display: none;
+  }
+  .fd-path svg {
+    display: none;
+  }
+  .fd-path button:last-child {
+    max-width: 100%;
+  }
+  .fd-toolbar [data-action='mkdir'] span {
+    display: none;
+  }
+  .fd-browser {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .fd-places {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    border-right: none;
+    padding: 4px 6px;
+    scrollbar-width: none;
+  }
+  .fd-places button {
+    width: auto;
+    margin: 0;
+    gap: 6px;
+  }
+  .file-dialog form {
+    padding: 12px;
+    gap: 9px;
+  }
+  .fd-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  #fd-error:not(:empty) {
+    flex-basis: 100%;
+  }
+}
+@media (max-height: 430px) {
+  .file-dialog {
+    height: calc(100dvh - 12px);
+  }
+  .file-dialog header,
+  .fd-toolbar,
+  .file-dialog form {
+    padding-block: 4px;
+  }
+  .file-dialog form {
+    gap: 5px;
+  }
+}

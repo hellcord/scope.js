@@ -1,0 +1,9 @@
+{
+  "id": "browser",
+  "title": "Browser",
+  "icon": "browser",
+  "main": "main.ts",
+  "slot": "right",
+  "dock": true,
+  "multiple": true
+}

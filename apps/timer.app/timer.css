@@ -1,0 +1,88 @@
+html.timer .body {
+  align-items: center;
+  overflow: auto;
+  padding: 14px;
+  font-size: 13px;
+}
+html.timer .body > * {
+  flex: none;
+}
+html.timer .timer-mode,
+html.timer .timer-buttons,
+html.timer .duration {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+html.timer .body button {
+  padding: 7px 10px;
+  cursor: pointer;
+}
+html.timer .timer-mode button[aria-pressed='true'],
+html.timer button[type='submit'] {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+html.timer [role='timer'] {
+  font: 700 clamp(32px, 14cqw, 74px)/1.2 var(--mono);
+  margin-top: 16px;
+  letter-spacing: -0.05em;
+}
+html.timer [role='status'] {
+  min-height: 22px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+html.timer .duration {
+  gap: 16px;
+  margin-bottom: 14px;
+}
+html.timer input {
+  width: 74px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font: 15px var(--mono);
+}
+html.timer ol {
+  margin: 14px 0 0;
+  width: min(230px, 100%);
+  padding: 0;
+  overflow: auto;
+  list-style-position: inside;
+  font: 14px var(--mono);
+}
+html.timer .body > ol {
+  flex: 1 0 56px;
+}
+html.timer li {
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+}
+html.timer li::marker {
+  color: var(--muted);
+}
+
+html.timer .body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui;
+  height: 100dvh;
+  box-sizing: border-box;
+  color: light-dark(#24243e, #e0e1f2);
+  --mono: ui-monospace, monospace;
+  --muted: light-dark(#52556c, #a3a5be);
+  --line: color-mix(in srgb, currentColor 14%, transparent);
+  --panel: color-mix(in srgb, currentColor 6%, transparent);
+  --accent: light-dark(
+    var(--scope-accent),
+    oklch(from var(--scope-system-accent, #b49aff) max(l, 0.74) min(c, 0.16) h)
+  );
+}
+html.timer [hidden] {
+  display: none;
+}

@@ -1,0 +1,194 @@
+.work {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+aside {
+  background: var(--base);
+  width: 190px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.folder-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  height: 33px;
+  padding: 0 9px 0 15px;
+  color: var(--muted);
+}
+.folder-head span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+  color: var(--ink);
+}
+.folder-head button {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+}
+.editor .folder-row.selected {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.editor aside.file-target,
+.editor .tree-branch.file-target > .folder-row {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--base));
+}
+.tree-create {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 4px 9px;
+  padding: 2px 4px 2px min(calc(12px + var(--level) * 13px), 38%);
+  color: var(--muted);
+}
+.tree-create[data-kind='folder'] svg {
+  color: var(--blue);
+}
+.tree-create input {
+  width: 100%;
+  color: var(--ink);
+  padding: 4px 6px;
+  border-radius: 4px;
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.tree-create input[aria-invalid='true'] {
+  outline-color: var(--pink);
+}
+.tree-create small {
+  grid-column: 2;
+  color: var(--pink);
+  font-size: 12px;
+  padding-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.tree-create small:empty {
+  display: none;
+}
+.writing {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.tabs button[data-preview] > span {
+  font-style: italic;
+}
+.tabs {
+  background: var(--base);
+  height: 33px;
+  flex: none;
+  overflow: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -1px var(--line);
+}
+.tabs button[data-draft='true'] span {
+  font-style: italic;
+}
+.tabs button:not(.selected):not(:hover) i {
+  visibility: hidden;
+}
+.tabs [data-action='new'] {
+  border: none;
+  padding: 0 12px;
+}
+.code {
+  flex: 1;
+  min-height: 0;
+  user-select: text;
+  overflow: hidden;
+  min-width: 0;
+  container-type: size;
+}
+/* Monaco sets inline limits based on the entire browser page. */
+.code .overflowingContentWidgets > [widgetid],
+.code
+  .overflowingContentWidgets
+  :is(
+    .monaco-hover,
+    .monaco-hover > .monaco-scrollable-element,
+    .suggest-widget,
+    .parameter-hints-widget
+  ) {
+  max-width: calc(100cqw - 8px) !important;
+  max-height: calc(100cqh - 8px) !important;
+}
+@container (max-width:520px) {
+  .editor .titlebar strong {
+    display: none;
+  }
+  .editor aside {
+    position: absolute;
+    z-index: 6;
+    top: 35px;
+    bottom: 24px;
+    box-shadow: 10px 0 30px #0004;
+  }
+  .editor footer {
+    gap: 7px;
+  }
+  .tabs button {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .tabs button:not(.selected) i {
+    display: none;
+  }
+}
+@container (max-width:430px) {
+  .editor .titlebar button {
+    padding: 4px;
+  }
+}
+.editor-empty {
+  display: none;
+}
+.empty .editor-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 10px;
+  color: var(--muted);
+}
+.empty .code {
+  display: none;
+}
+.editor aside {
+  width: clamp(175px, 32%, 255px);
+  flex: none;
+}
+.empty .editor-empty {
+  flex-direction: column;
+  padding: 12px;
+  gap: 14px;
+  overflow: auto;
+}
+.editor-empty > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.editor-empty button {
+  font-size: 13px;
+  justify-content: flex-start;
+  padding: 8px 14px;
+  gap: 10px;
+}
+.editor-empty button svg {
+  color: var(--accent);
+}
+.editor-empty small {
+  font-size: 11px;
+  text-align: center;
+}

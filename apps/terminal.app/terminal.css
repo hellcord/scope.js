@@ -1,0 +1,28 @@
+.terminal-body {
+  background: #000;
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  color: white;
+  user-select: text;
+}
+.tty {
+  position: absolute;
+  inset: 10px;
+}
+.connecting {
+  padding: 20px;
+  position: absolute;
+  z-index: 2;
+  line-height: 1.5;
+}
+.connecting button {
+  margin-top: 12px;
+  padding: 6px 10px;
+  background: #ffffff20;
+  color: white;
+  border-radius: 6px;
+}
+.connecting span {
+  display: block;
+}

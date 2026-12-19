@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  font: 14px/1.5 system-ui;
+  color: light-dark(#24243e, #e0e1f2);
+}
+article {
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+}
+small,
+[role='status'] {
+  opacity: 0.82;
+}
+.scope-button {
+  cursor: pointer;
+  justify-content: space-between;
+}
+.scope-inline {
+  justify-content: space-between;
+}
+select {
+  flex: 1;
+}
+button strong,
+button small {
+  overflow-wrap: anywhere;
+}

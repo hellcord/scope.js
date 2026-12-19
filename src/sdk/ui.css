@@ -1,0 +1,234 @@
+/* Defaults for isolated documents that import std:ui. */
+:where(html[data-scope-theme] body) {
+  margin: 0;
+  color: light-dark(#24243e, #e0e1f2);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+:where(html[data-scope-theme]) {
+  --scope-accent: oklch(from var(--scope-system-accent, #5943bf) 0.48 min(c, 0.16) h);
+}
+.scope-button:focus-visible,
+.scope-field input:focus-visible {
+  outline: 2px solid var(--scope-system-accent, var(--accent, Highlight));
+  outline-offset: 2px;
+}
+:where(.scope-button, .scope-field input) {
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+  border-radius: var(--scope-radius, 7px);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  padding: 7px 12px;
+}
+:where(.scope-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.scope-button[data-variant='primary'] {
+  color: var(--scope-on-accent, white);
+  background: var(--scope-accent, #5943bf);
+}
+.scope-button:enabled:hover {
+  filter: brightness(1.12);
+}
+.scope-button:disabled {
+  opacity: 0.55;
+}
+.scope-field {
+  display: grid;
+  gap: 5px;
+}
+
+.scope-field.scope-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scope-field :is(input, select, textarea, progress),
+:where(html[data-scope-theme]) :is(input, select, textarea, progress) {
+  min-width: 0;
+  accent-color: var(--scope-system-accent, var(--accent, auto));
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+}
+:where(.scope-field, html[data-scope-theme]) :is(select, textarea) {
+  padding: 7px 10px;
+  border-radius: var(--scope-radius, 7px);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+:where(.scope-field, html[data-scope-theme]) option {
+  background: Canvas;
+  color: CanvasText;
+}
+.scope-field :is(select, textarea):focus-visible,
+.scope-radio input:focus-visible,
+:where(html[data-scope-theme]) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--scope-system-accent, var(--accent, Highlight));
+  outline-offset: 2px;
+}
+.scope-field:has(:disabled),
+.scope-radio:disabled {
+  opacity: 0.6;
+}
+.scope-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.scope-range input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.scope-range span {
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  white-space: nowrap;
+  text-align: end;
+}
+.scope-radio {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.scope-radio legend {
+  padding: 0 0 6px;
+}
+.scope-radio label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+input[type='checkbox'][role='switch'] {
+  appearance: none;
+  width: 32px;
+  height: 19px;
+  padding: 3px;
+  border: none;
+  border-radius: 20px;
+  background: color-mix(in srgb, currentColor 23%, transparent);
+  flex: none;
+  cursor: pointer;
+}
+input[type='checkbox'][role='switch']::before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: currentColor;
+}
+input[type='checkbox'][role='switch']:checked {
+  background: var(--scope-accent, var(--accent, Highlight));
+}
+input[type='checkbox'][role='switch']:checked::before {
+  margin-inline-start: auto;
+  background: var(--scope-on-accent, var(--bg, white));
+}
+@media (forced-colors: active) {
+  input[type='checkbox'][role='switch'] {
+    appearance: auto;
+  }
+  input[type='checkbox'][role='switch']::before {
+    display: none;
+  }
+}
+
+/* The picker lives in the top layer, even inside a scrolling window. */
+@supports (appearance: base-select) {
+  select.scope-select,
+  select.scope-select::picker(select) {
+    appearance: base-select;
+    box-sizing: border-box;
+    color: inherit;
+    font: inherit;
+    border: 1px solid var(--line, color-mix(in srgb, currentColor 16%, transparent));
+  }
+  select.scope-select {
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+    background: var(--raised, color-mix(in srgb, currentColor 7%, transparent));
+    border-radius: var(--scope-radius, 7px);
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  select.scope-select::picker-icon {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  select.scope-select:open::picker-icon {
+    transform: translateY(2px) rotate(225deg);
+  }
+  select.scope-select:open {
+    border-color: var(--accent, var(--scope-system-accent, Highlight));
+  }
+  select.scope-select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    max-height: min(300px, calc(100dvh - 12px));
+    max-width: calc(100vw - 12px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--scope-radius, 10px);
+    background: var(--base, light-dark(#fff, #1e1f2c));
+    box-shadow:
+      0 8px 26px #05051c33,
+      0 2px 6px #05051c1f;
+  }
+  select.scope-select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: transparent;
+    border-radius: var(--scope-radius, 6px);
+    color: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  select.scope-select option::checkmark {
+    content: '';
+    width: 10px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg);
+    flex: none;
+  }
+  select.scope-select option:checked {
+    color: var(--accent, var(--scope-system-accent, currentColor));
+    font-weight: 600;
+  }
+  select.scope-select option:enabled:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  select.scope-select option:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+  }
+  select.scope-select :disabled,
+  select.scope-select:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}

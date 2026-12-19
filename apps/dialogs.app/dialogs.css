@@ -1,0 +1,84 @@
+.scope-dialog {
+  width: min(392px, calc(100vw - 32px));
+  padding: 18px;
+  color: var(--ink);
+  background: var(--panel);
+  border: none;
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  user-select: text;
+}
+.scope-dialog::backdrop {
+  background: #08091c69;
+}
+.scope-dialog header,
+.scope-dialog form > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.scope-dialog header > svg {
+  color: var(--accent);
+  flex: none;
+}
+.scope-dialog h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.scope-dialog header button {
+  margin: -5px;
+  color: var(--muted);
+}
+.scope-dialog form > div {
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+.scope-dialog p {
+  font:
+    13px/1.6 'Inter Variable',
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+.scope-dialog input {
+  margin-top: 16px;
+  background: var(--bg);
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  user-select: text;
+}
+.scope-dialog input:focus {
+  outline: 1px solid var(--accent);
+}
+.scope-dialog small {
+  display: block;
+  margin-top: 8px;
+  color: var(--pink);
+  overflow-wrap: anywhere;
+}
+.scope-dialog :is(small, p):empty {
+  display: none;
+}
+.scope-dialog div button {
+  padding: 8px 14px;
+  background: var(--raised);
+  font-weight: 550;
+}
+.scope-dialog div button:hover {
+  filter: brightness(1.13);
+}
+.scope-dialog button[type='submit'] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.scope-dialog button.danger {
+  background: #bc384b;
+  color: white;
+}

@@ -1,0 +1,139 @@
+.credit {
+  color: var(--muted);
+  font-size: 12px;
+}
+.preferences,
+article {
+  overflow: auto;
+  padding: 20px 24px;
+  line-height: 1.6;
+}
+article {
+  user-select: text;
+  font-size: 14px;
+}
+h2,
+h3 {
+  margin: 0 0 12px;
+}
+.preferences label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+  gap: 10px;
+  min-height: 33px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.preferences .scope-range {
+  width: min(52%, 190px);
+  flex-shrink: 0;
+}
+.preferences [role='switch'] {
+  margin: 0;
+}
+.papers {
+  display: flex;
+  gap: 9px;
+}
+.papers button {
+  flex: 1;
+  aspect-ratio: 1.3;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.papers [aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@container (max-width:410px) {
+  .preferences {
+    padding: 16px;
+  }
+}
+.preferences {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 60px;
+}
+.preferences nav {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px 0;
+  background: var(--bg);
+  gap: 4px;
+}
+.preferences nav button {
+  flex: 1;
+  font-size: 12px;
+  min-width: 0;
+  padding: 7px 3px;
+  color: var(--muted);
+}
+.preferences nav button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+}
+.preferences h3 {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.preferences p,
+.preferences small {
+  color: var(--muted);
+}
+.preferences section > button,
+.paper-import button,
+.pin-add button {
+  background: var(--raised);
+  padding: 7px 10px;
+}
+.preferences section button:hover {
+  background-color: var(--hover);
+}
+.preferences .paper-import,
+.pin-add,
+.pin-list > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.preferences .paper-import {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.pin-add select,
+.pin-list span {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pin-list {
+  margin: 10px 0;
+  color: var(--muted);
+}
+.pin-list > div {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.pin-list > div > svg {
+  width: 23px;
+  height: 23px;
+}
+@container (max-width:365px) {
+  .preferences {
+    padding-inline: 10px;
+  }
+  .preferences nav button {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "files",
+  "title": "Explorer",
+  "icon": "files",
+  "main": "main.ts",
+  "multiple": true,
+  "size": [744, 486],
+  "dock": true,
+  "modal": true,
+  "api": "api.ts",
+  "expose": ["openFile", "openFolder", "saveAs"]
+}

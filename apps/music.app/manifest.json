@@ -1,0 +1,10 @@
+{
+  "id": "music",
+  "title": "Music",
+  "icon": "music",
+  "main": "main.ts",
+  "api": "api.ts",
+  "expose": ["play", "pause"],
+  "size": [410, 490],
+  "dock": true
+}

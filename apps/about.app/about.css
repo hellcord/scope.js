@@ -1,0 +1,45 @@
+.about-content {
+  text-align: center;
+  line-height: 1.55;
+  padding: 16px clamp(10px, 6vw, 34px);
+}
+.about-content > svg {
+  box-sizing: border-box;
+  padding: 9px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9680ff, #4b35a9);
+}
+.about-content h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 6px 0;
+}
+.about-content p {
+  margin: 8px 0 16px;
+}
+.about-content .credit {
+  font-size: 14px;
+  color: light-dark(#7844b9, #c7a0ff);
+  border: none;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.about-content small {
+  display: block;
+  color: light-dark(#52556c, #a3a5be);
+  margin-top: 8px;
+}
+
+.about-content h2 small {
+  display: inline;
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 450;
+}
+.about-content .scope-button {
+  cursor: pointer;
+  margin-inline: 3px;
+  margin-top: 12px;
+}

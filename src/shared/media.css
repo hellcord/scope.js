@@ -1,0 +1,168 @@
+.video .body {
+  flex-direction: row;
+  background: #090913;
+}
+.video video {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.video .playlist {
+  flex: 0 0 242px;
+  background: var(--base);
+}
+.playlist button {
+  display: flex;
+  gap: 12px;
+  border-radius: 7px;
+  width: 100%;
+  padding: 11px 12px;
+}
+.playlist button.selected {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.playlist button.selected svg {
+  color: var(--accent);
+  fill: currentColor;
+}
+.playlist small,
+.album span,
+.seek div {
+  font-size: 12px;
+  color: var(--muted);
+}
+.album {
+  padding: 20px 24px;
+  gap: 23px;
+}
+.album h2 {
+  margin-bottom: 5px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.album > div:last-child {
+  min-width: 0;
+  max-height: 90px;
+  overflow: auto;
+}
+.music .body {
+  container: player / size;
+  overflow: auto;
+}
+.music .playlist {
+  min-height: 154px;
+  padding: 12px 17px;
+  border-top: 1px solid var(--line);
+}
+.cover {
+  width: 32%;
+  flex: none;
+  aspect-ratio: 1;
+  background: url('/dusk.svg') center/cover;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #10102b44;
+}
+.seek {
+  padding: 0 24px;
+}
+.seek input {
+  width: 100%;
+  margin: 0;
+}
+.controls {
+  justify-content: center;
+  gap: 28px;
+  padding: 0 18px;
+}
+.controls [data-action='play'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+}
+.controls :is([data-action='play'], [data-action='next'], [data-action='prev']) svg {
+  fill: currentColor;
+}
+@container (max-width:670px) {
+  .video .body {
+    flex-direction: column;
+  }
+  .video .playlist {
+    flex: 0 0 135px;
+  }
+  .video video {
+    min-height: 0;
+  }
+}
+
+.video .titlebar select {
+  font-size: 12px;
+  padding: 2px;
+}
+.video .titlebar strong {
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.video .titlebar [data-action='source'] {
+  font-size: 12px;
+}
+.music .volume {
+  padding: 4px 20px 10px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+.music .volume input {
+  width: 85px;
+  height: 4px;
+}
+.track {
+  display: flex;
+  align-items: center;
+}
+.track [data-index] {
+  min-width: 0;
+  flex: 1;
+  gap: 9px;
+}
+.track [data-remove] {
+  width: auto;
+  color: var(--muted);
+  padding: 6px;
+}
+.track [data-remove]:hover {
+  color: var(--pink);
+}
+.video .playlist span {
+  white-space: normal;
+}
+.video .body,
+.music .body {
+  outline: none;
+}
+@container (max-width:680px) {
+  .video .titlebar strong {
+    display: none;
+  }
+}
+@container player (max-height: 390px) {
+  .music .album {
+    gap: 12px;
+    padding: 8px 18px;
+  }
+  .music .cover {
+    width: 52px;
+  }
+  .music .album h2 {
+    font-size: 17px;
+  }
+  .music .playlist {
+    min-height: 64px;
+    padding-block: 4px;
+  }
+}

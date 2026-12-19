@@ -1,0 +1,10 @@
+{
+  "id": "terminal",
+  "title": "Terminal",
+  "icon": "terminal",
+  "main": "main.ts",
+  "size": [750, 420],
+  "dock": true,
+  "bottom": true,
+  "multiple": true
+}

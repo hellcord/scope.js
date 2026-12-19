@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    29 демо · Веб-десктопы</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #161720;
+      color: #efeffb;
+      font: 16px/1.5 system-ui;
+      margin: auto;
+      max-width: 1220px;
+      padding: 4vw;
+    }
+    header {
+      color: #b9a2ff;
+      letter-spacing: 2px;
+      font: 14px monospace;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 62px);
+      letter-spacing: -0.05em;
+      line-height: 1.04;
+      margin: 20px 0;
+    }
+    p,
+    small {
+      color: #b9bace;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 30px 0 20px;
+    }
+    button,
+    input {
+      background: #252636;
+      border: 1px solid #39384d;
+      color: inherit;
+      font: inherit;
+      padding: 8px 15px;
+      border-radius: 10px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #c1afff;
+      color: #151523;
+    }
+    input {
+      margin-left: auto;
+      max-width: 100%;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+      gap: 14px;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      background: #222331;
+      border: 1px solid #333549;
+      border-radius: 15px;
+      display: block;
+      padding: 21px;
+    }
+    a[hidden] {
+      display: none;
+    }
+    a:hover,
+    button:hover {
+      border-color: #bca2ff;
+      background: #303249;
+      color: white;
+    }
+    a:visited h2 {
+      color: #baabeb;
+    }
+    b {
+      float: right;
+      color: #c3b4ff;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.03em;
+      margin: 12px 0 5px;
+    }
+    a p {
+      margin: 0;
+      font-size: 15px;
+    }
+    a small {
+      color: #a5dbd3;
+    }
+    footer {
+      margin-top: 30px;
+    }
+    footer a {
+      display: inline;
+      padding: 0;
+      background: none;
+      border: 0;
+      text-decoration: underline;
+    }
+    @media (max-width: 850px) {
+      input {
+        margin: 4px 0;
+        width: 100%;
+      }
+    }
+  </style>
+  <header>29 ДЕМО &nbsp; / &nbsp; 05 КАТЕГОРИЙ</header>
+  <h1>ОС в браузере</h1>
+  <p>
+    Начни с AnuraOS, daedalOS и Puter. Карточка открывает демо в новой вкладке.<br />Для тяжёлых
+    эмуляторов лучше открывать по одной системе за раз.
+  </p>
+  <nav>
+    <button aria-pressed="true">Все</button><button aria-pressed="false">Веб-ОС</button
+    ><button aria-pressed="false">Linux</button><button aria-pressed="false">Windows</button
+    ><button aria-pressed="false">Mac</button><button aria-pressed="false">Ретро</button
+    ><input type="search" placeholder="Поиск по демкам" aria-label="Поиск" />
+  </nav>
+  <main>
+    <a data-group="Веб-ОС" href="https://anura.pro/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>01 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>AnuraOS</h2>
+      <p>Среда разработки, графическая Linux и интерфейс в стиле ChromeOS.</p></a
+    >
+    <a data-group="Веб-ОС" href="https://dustinbrett.com/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>02 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>daedalOS</h2>
+      <p>Рабочий стол, файловый менеджер, окна и браузер.</p></a
+    >
+    <a data-group="Веб-ОС" href="https://puter.com/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>03 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>Puter</h2>
+      <p>Облачный рабочий стол, приложения и файлы.</p></a
+    >
+    <a data-group="Linux" href="https://webvm.io/alpine.html" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>04 &nbsp; / &nbsp; Linux</small>
+      <h2>WebVM · Alpine</h2>
+      <p>Графическая Linux прямо в браузере.</p></a
+    >
+    <a data-group="Веб-ОС" href="https://demo.os-js.org/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>05 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>OS.js</h2>
+      <p>Официальное демо веб-десктопа OS.js.</p></a
+    >
+    <a data-group="Веб-ОС" href="https://aaronos.dev/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>06 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>AaronOS</h2>
+      <p>Экспериментальная оконная среда.</p></a
+    >
+    <a data-group="Веб-ОС" href="https://www.silveos.com/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>07 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>SilveOS</h2>
+      <p>Веб-десктоп с набором приложений.</p></a
+    >
+    <a
+      data-group="Веб-ОС"
+      href="https://killedbyapixel.github.io/OS13k/"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>08 &nbsp; / &nbsp; Веб-ОС</small>
+      <h2>OS13k</h2>
+      <p>Миниатюрная ОС с музыкой и играми.</p></a
+    >
+    <a data-group="Linux" href="https://webvm.io/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>09 &nbsp; / &nbsp; Linux</small>
+      <h2>WebVM · терминал</h2>
+      <p>Linux x86 в WebAssembly.</p></a
+    >
+    <a data-group="Linux" href="https://bellard.org/jslinux/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>10 &nbsp; / &nbsp; Linux</small>
+      <h2>JSLinux</h2>
+      <p>Выбор гостевых систем от Фабриса Беллара.</p></a
+    >
+    <a data-group="Linux" href="https://copy.sh/v86/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>11 &nbsp; / &nbsp; Linux</small>
+      <h2>v86</h2>
+      <p>Эмулятор x86 с выбором ОС и образов.</p></a
+    >
+    <a data-group="Linux" href="https://distrosea.com/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>12 &nbsp; / &nbsp; Linux</small>
+      <h2>DistroSea</h2>
+      <p>Каталог удалённых Linux-десктопов. Возможна очередь.</p></a
+    >
+    <a
+      data-group="Linux"
+      href="https://distrosea.com/select/ubuntu/"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>13 &nbsp; / &nbsp; Linux</small>
+      <h2>Ubuntu · DistroSea</h2>
+      <p>Выбор версии Ubuntu и удалённый запуск.</p></a
+    >
+    <a data-group="Linux" href="https://www.onworks.net/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>14 &nbsp; / &nbsp; Linux</small>
+      <h2>OnWorks</h2>
+      <p>Облачные рабочие столы в браузере.</p></a
+    >
+    <a data-group="Windows" href="https://win11.blueedge.me/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>15 &nbsp; / &nbsp; Windows</small>
+      <h2>Win11 in React</h2>
+      <p>Окна и меню в стиле Windows 11.</p></a
+    >
+    <a
+      data-group="Windows"
+      href="https://winbows11.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>16 &nbsp; / &nbsp; Windows</small>
+      <h2>Winbows11</h2>
+      <p>Ещё одна реализация рабочего стола Windows 11.</p></a
+    >
+    <a
+      data-group="Windows"
+      href="https://tjy-gitnub.github.io/win12/desktop.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>17 &nbsp; / &nbsp; Windows</small>
+      <h2>Windows 12 Online</h2>
+      <p>Фанатский концепт. Интерфейс на китайском.</p></a
+    >
+    <a
+      data-group="Windows"
+      href="https://win7simu.visnalize.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>18 &nbsp; / &nbsp; Windows</small>
+      <h2>Win7 Simu</h2>
+      <p>Меню, панель задач и оформление Aero.</p></a
+    >
+    <a data-group="Windows" href="https://xp.quenq.com/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>19 &nbsp; / &nbsp; Windows</small>
+      <h2>Reborn XP</h2>
+      <p>Интерактивная симуляция XP.</p></a
+    >
+    <a data-group="Windows" href="https://winxp.vercel.app/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>20 &nbsp; / &nbsp; Windows</small>
+      <h2>WinXP in React</h2>
+      <p>Ещё одна версия XP для сравнения.</p></a
+    >
+    <a data-group="Windows" href="https://98.js.org/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>21 &nbsp; / &nbsp; Windows</small>
+      <h2>98.js</h2>
+      <p>Симуляция Windows 98 с классическими программами.</p></a
+    >
+    <a data-group="Mac" href="https://macos-web.app/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>22 &nbsp; / &nbsp; Mac</small>
+      <h2>macOS Web</h2>
+      <p>Рабочий стол на Svelte, Dock и верхняя панель.</p></a
+    >
+    <a data-group="Mac" href="https://infinitemac.org/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>23 &nbsp; / &nbsp; Mac</small>
+      <h2>Infinite Mac</h2>
+      <p>Эмуляция классических компьютеров Macintosh.</p></a
+    >
+    <a
+      data-group="Mac"
+      href="https://infinitemac.org/1998/Mac%20OS%208.1"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>24 &nbsp; / &nbsp; Mac</small>
+      <h2>Mac OS 8.1</h2>
+      <p>Прямой запуск системы 1998 года в Infinite Mac.</p></a
+    >
+    <a data-group="Ретро" href="https://www.windows93.net/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>25 &nbsp; / &nbsp; Ретро</small>
+      <h2>Windows 93</h2>
+      <p>Арт-проект с необычными приложениями.</p></a
+    >
+    <a data-group="Ретро" href="https://windows96.net/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>26 &nbsp; / &nbsp; Ретро</small>
+      <h2>Windows 96</h2>
+      <p>Альтернативная ретро-ОС в браузере.</p></a
+    >
+    <a
+      data-group="Ретро"
+      href="https://emupedia.net/beta/emuos/"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>27 &nbsp; / &nbsp; Ретро</small>
+      <h2>EmuOS</h2>
+      <p>Ретро-десктоп с играми и приложениями.</p></a
+    >
+    <a
+      data-group="Ретро"
+      href="https://www.pcjs.org/software/pcx86/sys/windows/3.10/"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><b>↗</b><small>28 &nbsp; / &nbsp; Ретро</small>
+      <h2>PCjs · Windows 3.1</h2>
+      <p>Эмуляция старого ПК с Windows.</p></a
+    >
+    <a data-group="Ретро" href="https://www.masswerk.at/jsuix/" target="_blank" rel="noopener noreferrer"
+      ><b>↗</b><small>29 &nbsp; / &nbsp; Ретро</small>
+      <h2>JS/UIX</h2>
+      <p>Терминал Unix-подобной среды на JavaScript.</p></a
+    >
+  </main>
+  <p id="empty" hidden>Ничего не найдено. Попробуй другую категорию или запрос.</p>
+  <footer>
+    <small
+      >Ещё подборки &nbsp;
+      <a href="https://webos.js.org/" target="_blank" rel="noopener noreferrer">Web OS</a> ·
+      <a href="https://www.pcjs.org/" target="_blank" rel="noopener noreferrer">PCjs</a></small
+    >
+  </footer>
+  <script>
+    const input = document.querySelector('input'),
+      buttons = [...document.querySelectorAll('button')],
+      cards = [...document.querySelectorAll('main a')]
+    let group = 'Все'
+    function filter() {
+      for (const a of cards)
+        a.hidden =
+          (group !== 'Все' && a.dataset.group !== group) ||
+          !a.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
+      document.querySelector('#empty').hidden = cards.some((a) => !a.hidden)
+    }
+    input.oninput = filter
+    for (const b of buttons)
+      b.onclick = () => {
+        group = b.textContent
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === b))
+        filter()
+      }
+  </script>
+</html>

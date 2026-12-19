@@ -1,0 +1,8 @@
+{
+  "id": "video",
+  "title": "Video",
+  "icon": "video",
+  "main": "main.ts",
+  "size": [910, 540],
+  "dock": true
+}

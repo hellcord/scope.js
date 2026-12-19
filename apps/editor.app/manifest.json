@@ -1,0 +1,12 @@
+{
+  "id": "editor",
+  "title": "Editor",
+  "icon": "editor",
+  "main": "main.ts",
+  "api": "api.ts",
+  "expose": ["open"],
+  "commands": { "code": "editor.ts" },
+  "slot": "left",
+  "dock": true,
+  "multiple": true
+}

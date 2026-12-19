@@ -1,0 +1,7 @@
+{
+  "id": "monitor",
+  "title": "Monitor",
+  "icon": "monitor",
+  "main": "main.ts",
+  "size": [560, 420]
+}

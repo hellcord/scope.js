@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "allowJs": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"],
+    "paths": {
+      "app:*": ["./apps/*.app/api.ts"],
+      "std:ui": ["./src/sdk/ui.tsx"],
+      "std:fs": ["./src/sdk/fs.ts"],
+      "std:process": ["./src/sdk/process.ts"],
+      "std:main": ["./src/sdk/main.ts"],
+      "std:renderer": ["./src/sdk/renderer.ts"],
+      "std:*": ["./src/std/*.ts"],
+      "@scope/ui": ["./src/sdk/ui.tsx"],
+      "@scope/main": ["./src/sdk/main.ts"],
+      "@scope/renderer": ["./src/sdk/renderer.ts"]
+    }
+  },
+  "include": ["src", "apps"]
+}

@@ -1,0 +1,15 @@
+body {
+  font: 15px system-ui;
+  margin: 20px;
+  background: Canvas;
+  color: CanvasText;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  margin: 0;
+}
+dd {
+  font-weight: 600;
+}

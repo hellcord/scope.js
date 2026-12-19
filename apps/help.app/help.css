@@ -1,0 +1,66 @@
+.help {
+  --line: light-dark(#2424371a, #ffffff12);
+  --panel: light-dark(#ededf7, #252635);
+  --blue: light-dark(#215bab, #85baff);
+  --purple: light-dark(#7844b9, #c7a0ff);
+  --muted: light-dark(#52556c, #a3a5be);
+  --accent: var(--scope-system-accent, var(--purple));
+  --mono: ui-monospace, monospace;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  line-height: 1.6;
+}
+.help details {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+}
+.help summary {
+  cursor: pointer;
+  padding: 9px 0;
+  font-weight: 550;
+}
+.help details[open] summary {
+  color: var(--purple);
+}
+.help p {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.help code,
+.help kbd {
+  font: 12px var(--mono);
+  color: inherit;
+}
+.help button {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.help-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 4px;
+}
+.help-search input {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+.help-search small {
+  color: var(--muted);
+}
+.help article {
+  overflow: auto;
+  padding: 6px 24px 20px;
+  overflow-wrap: anywhere;
+}
+.help summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

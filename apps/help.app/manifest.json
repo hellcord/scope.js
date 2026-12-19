@@ -1,0 +1,8 @@
+{
+  "id": "help",
+  "title": "Help",
+  "icon": "help",
+  "isolated": true,
+  "main": "main.ts",
+  "size": [510, 440]
+}

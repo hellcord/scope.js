@@ -1,0 +1,7 @@
+{
+  "id": "inventory",
+  "title": "Каталог приложений",
+  "icon": "files",
+  "main": "main.ts",
+  "size": [480, 530]
+}

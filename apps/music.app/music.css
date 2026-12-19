@@ -1,0 +1,11 @@
+.music .seek .scope-range > span {
+  display: none;
+}
+.music .controls svg {
+  width: 20px;
+  height: 20px;
+}
+.music .controls [data-action='play'] svg {
+  width: 24px;
+  height: 24px;
+}

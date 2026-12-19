@@ -1,0 +1,8 @@
+{
+  "id": "timer",
+  "title": "Timer",
+  "icon": "timer",
+  "isolated": true,
+  "main": "main.ts",
+  "size": [400, 360]
+}

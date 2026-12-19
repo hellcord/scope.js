@@ -1,0 +1,16 @@
+body {
+  background: #181825;
+  color: #efeffa;
+  margin: 20px;
+  font: 14px/1.6 monospace;
+}
+strong {
+  color: #a6e3c2;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+small {
+  color: #bdbbd7;
+}

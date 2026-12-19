@@ -1,0 +1,7 @@
+{
+  "id": "scenes",
+  "title": "Scenes",
+  "icon": "scenes",
+  "main": "main.ts",
+  "size": [460, 450]
+}

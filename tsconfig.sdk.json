@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": false,
+    "paths": {
+      "app:*": ["./src/sdk/public/apps/*.d.ts"],
+      "std:ui": ["./src/sdk/ui.tsx"],
+      "std:fs": ["./src/sdk/fs.ts"],
+      "std:process": ["./src/sdk/process.ts"],
+      "std:main": ["./src/sdk/public/main.d.ts"],
+      "std:renderer": ["./src/sdk/renderer.ts"],
+      "@scope/ui": ["./src/sdk/ui.tsx"],
+      "@scope/main": ["./src/sdk/public/main.d.ts"],
+      "@scope/renderer": ["./src/sdk/renderer.ts"]
+    }
+  },
+  "include": [
+    "src/sdk",
+    "docs/examples/inventory.app",
+    "docs/examples/digest.app",
+    "tests/fixtures/sdk.ts"
+  ]
+}

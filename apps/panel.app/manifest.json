@@ -1,0 +1,9 @@
+{
+  "id": "panel",
+  "title": "Panel",
+  "icon": "panel",
+  "main": "main.ts",
+  "api": "api.ts",
+  "expose": ["notify"],
+  "service": true
+}

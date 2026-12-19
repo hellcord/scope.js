@@ -1,0 +1,14 @@
+{
+  "id": "notes",
+  "title": "Notes",
+  "icon": "notes",
+  "version": "1.0.0",
+  "main": "main.js",
+  "menu": {
+    "Текст": {
+      "Выделить всё": "select",
+      "Вставить дату": "date"
+    }
+  },
+  "size": [460, 370]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "settings",
+  "title": "Settings",
+  "icon": "settings",
+  "api": "api.ts",
+  "main": "main.ts",
+  "size": [468, 554],
+  "dock": true
+}

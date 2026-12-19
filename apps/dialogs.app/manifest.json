@@ -1,0 +1,9 @@
+{
+  "id": "dialogs",
+  "title": "Dialogs",
+  "icon": "dialogs",
+  "service": true,
+  "modal": true,
+  "api": "api.ts",
+  "expose": ["ask", "approve", "details"]
+}

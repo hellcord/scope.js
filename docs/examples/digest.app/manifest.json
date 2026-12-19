@@ -1,0 +1,6 @@
+{
+  "id": "digest",
+  "title": "SHA-256",
+  "main": "main.ts",
+  "size": [480, 340]
+}

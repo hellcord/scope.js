@@ -1,0 +1,9 @@
+{
+  "id": "dock",
+  "title": "Dock",
+  "icon": "dock",
+  "main": "main.ts",
+  "api": "api.ts",
+  "expose": ["pin", "unpin", "list"],
+  "service": true
+}

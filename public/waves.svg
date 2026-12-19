@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1600 940" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="a" x2=".28" y2="1"><stop stop-color="#092b4d"/><stop offset=".18" stop-color="#295779"/><stop offset=".5" stop-color="#4594b0"/><stop offset="1" stop-color="#7abba7"/></linearGradient>
+ <linearGradient id="b" x1=".2" y1=".08" x2=".31" y2=".8"><stop stop-color="#558499"/><stop offset=".23" stop-color="#aee1df"/><stop offset=".35" stop-color="#449bb1"/><stop offset=".74" stop-color="#1b4777"/><stop offset="1" stop-color="#141d34"/></linearGradient>
+ <linearGradient id="c" x1=".9" y1=".03" x2=".5" y2=".91"><stop stop-color="#fdce8d"/><stop offset=".12" stop-color="#f8a075"/><stop offset=".23" stop-color="#dc7076"/><stop offset=".61" stop-color="#a53567"/><stop offset="1" stop-color="#4f2047"/></linearGradient>
+ <linearGradient id="d" x1=".77" y1=".38" x2=".25" y2=".90"><stop stop-color="#f0bd85"/><stop offset=".36" stop-color="#eb8f69"/><stop offset=".62" stop-color="#aa4565"/><stop offset="1" stop-color="#712053"/></linearGradient>
+ <linearGradient id="e" x1=".81" y1=".7" x2=".11" y2=".3"><stop stop-color="#09112e"/><stop offset=".28" stop-color="#203764"/><stop offset=".62" stop-color="#557c91"/><stop offset="1" stop-color="#92e2da"/></linearGradient>
+ <linearGradient id="f" x1=".85" y1=".9" x2=".26" y2=".19"><stop stop-color="#295594"/><stop offset=".49" stop-color="#438da0"/><stop offset=".9" stop-color="#74d2cf"/><stop offset="1" stop-color="#dcfbd2"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M0 0H1600V940H0Z"/>
+<path fill="url(#b)" d="M0 350Q740 220 811 196T1500 10L1600 0V940H0Z"/>
+<path fill="url(#c)" d="M1600 0C1410 270 1097 243 751 442S320 803 0 814V940H1600Z"/>
+<path fill="url(#d)" d="M1600 68C1377 309 956 266 710 658S343 824 0 940H1600Z"/>
+<path fill="url(#e)" d="M0 0C624 82 770 460 966 712S1422 891 1600 892V940H0Z"/>
+<path fill="url(#f)" d="M0 108C306 256 384 468 627 691S819 858 1080 940H0Z"/>
+<path fill="url(#b)" d="M0 532C291 689 351 893 705 940H0Z"/>
+<path fill="url(#c)" d="M0 724C159 826 216 964 320 940H0Z"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "id": "ast",
+  "title": "AST",
+  "icon": "ast",
+  "main": "main.ts",
+  "slot": "right"
+}

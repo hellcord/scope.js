@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scope.js</title>
+    <link rel="icon" href="/scope.svg" />
+    <style>
+      /* Keep the first frame independent of the desktop bundle and web fonts. */
+      #startup {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-items: center;
+        overflow: auto;
+        overflow-wrap: anywhere;
+        text-align: center;
+        color: #f4f3ff;
+        background:
+          radial-gradient(ellipse 52% 62% at 50% 44%, #7152cd26, transparent),
+          linear-gradient(160deg, #12121e, #19182c 60%, #151421);
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      #startup section {
+        width: min(252px, 80vw);
+      }
+      #startup strong {
+        display: block;
+        font:
+          650 34px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: -1.6px;
+        margin: 8px 0 34px;
+      }
+      #startup svg {
+        display: block;
+        margin: auto;
+        filter: drop-shadow(0 0 22px #a887ff55);
+      }
+      #startup .track {
+        height: 3px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #e6deff20;
+      }
+      #startup .track::before {
+        content: '';
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #9680ff, #d6bdff);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #startup .track:not(.measured)::before {
+          width: 42%;
+          animation: startup-slide 1.3s ease-in-out infinite alternate;
+        }
+        @keyframes startup-slide {
+          to {
+            transform: translateX(138%);
+          }
+        }
+      }
+      #startup .measured::before {
+        width: var(--progress);
+      }
+      #startup [role='status'] {
+        margin-top: 15px;
+        color: #bbb8d2;
+        font-variant-numeric: tabular-nums;
+        text-wrap: balance;
+      }
+      #startup a,
+      #startup button {
+        display: block;
+        width: fit-content;
+        margin: 18px auto 0;
+        padding: 8px 14px;
+        border-radius: 7px;
+        font-weight: 500;
+        color: #231938;
+        background: #c5afff;
+        text-decoration: none;
+      }
+      #startup a:hover {
+        background: #d7c7ff;
+      }
+      #startup button {
+        margin-top: 6px;
+        color: #e6deff;
+        background: transparent;
+      }
+      #startup button:hover {
+        background: #e6deff25;
+      }
+      #startup [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="startup">
+      <section aria-label="Запуск Scope.js">
+        <svg
+          width="84"
+          height="84"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 6H5v7m0 6v7h5m12-20h5v7m0 6v7h-5" />
+          <path d="m19 9-6 14" stroke="#c5afff" />
+        </svg>
+        <strong>Scope.js</strong>
+        <div class="track"></div>
+        <div role="status">Загрузка системы…</div>
+        <a href="" hidden>Повторить запуск</a>
+        <button hidden>Открыть рабочий стол</button>
+      </section>
+    </div>
+    <header id="bar"></header>
+    <main id="stage"></main>
+    <nav id="dock" aria-label="Приложения"></nav>
+    <div id="menu" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/boot/startup.ts"></script>
+  </body>
+</html>

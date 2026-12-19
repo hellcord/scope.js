@@ -1,0 +1,42 @@
+body {
+  margin: 20px;
+  color: light-dark(#252438, #e6e5f3);
+  background: light-dark(#fafaff, #232333);
+  font: 14px/1.45 system-ui;
+}
+h1 {
+  font-size: 19px;
+  margin: 0;
+}
+p {
+  margin: 5px 0 16px;
+  opacity: 0.8;
+}
+main {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+button {
+  background: light-dark(#ededfa, #33334a);
+  color: inherit;
+  font: inherit;
+  font-weight: 550;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+code {
+  color: light-dark(#554bc1, #c6beff);
+  font-size: 13px;
+}
+button:hover,
+button:focus-visible {
+  outline: 2px solid #8781dc;
+}

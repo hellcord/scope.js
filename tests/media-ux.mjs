@@ -1,0 +1,111 @@
+import { chromium } from 'playwright-core'
+import { preview } from 'vite'
+import assert from 'node:assert/strict'
+import { dropData } from './drop.mjs'
+
+const server = process.env.TEST_SITE
+  ? null
+  : await preview({ preview: { host: '127.0.0.1', port: 5647 } })
+
+let browser
+try {
+  browser = await chromium.launch(
+    process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' },
+  )
+  const p = await browser.newPage()
+  const errors = []
+  p.setDefaultTimeout(12000)
+  p.on('pageerror', (e) => errors.push(e.message))
+  await p.addInitScript(() => {
+    if (self !== top) return
+    localStorage.setItem('scope:speed', '3')
+    localStorage.setItem('scope:musicVolume', '2')
+  })
+  await p.goto(process.env.TEST_SITE || server.resolvedUrls.local[0])
+  await p.waitForFunction(() => window.scope)
+  const open = async (id) => {
+    await p.evaluate((id) => scope.open(id), id)
+    await p.locator('[data-window="' + id + '"]').waitFor()
+  }
+  const close = async (id) => {
+    await p.evaluate((id) => scope.close(id), id)
+    await p.locator('[data-window="' + id + '"]').waitFor({ state: 'detached' })
+  }
+  const focused = async (locator) => assert(await locator.evaluate((e) => e === document.activeElement))
+  await p.click('[data-id=music]')
+  const music = p.locator('[data-window="music"]')
+  await music.evaluate((el) => Object.assign(el.style, { width: '335px', height: '330px' }))
+  assert(await music.locator('.body').evaluate((el) => el.scrollHeight <= el.clientHeight))
+  const muted = () => p.locator('.music audio').evaluate((a) => a.muted)
+  const master = () => p.click('[data-action=volume]')
+  const local = () => p.click('.music [data-action=mute]')
+  assert.equal(await p.locator('.music audio').evaluate((a) => a.volume), 1)
+  await local()
+  await master()
+  await master()
+  assert(await muted())
+  await local()
+  assert(!(await muted()))
+  await master()
+  await local()
+  await p.waitForFunction(() => document.querySelector('.music audio').muted)
+  await master()
+  assert(!(await muted()))
+  const track = p.locator('.music [data-index="1"]')
+  await track.press('Enter')
+  await focused(track)
+  await p.waitForFunction(() => document.querySelector('.music audio').currentTime > 0.1)
+  await track.press('Space')
+  assert(await p.locator('.music audio').evaluate((a) => a.paused))
+  const seek = p.locator('.music .seek input')
+  await seek.press('End')
+  await seek.press('Home')
+  await p.waitForFunction(() => JSON.parse(localStorage['scope:musicPosition']).at === 0)
+  await dropData(p, '.music', 'broken.mp3', 'invalid', 'audio/mpeg')
+  await p.getByText('Не удалось воспроизвести файл', { exact: true }).waitFor()
+  await p.getByRole('button', { name: 'Убрать из очереди: broken.mp3' }).press('Enter')
+  await focused(p.locator('.music [data-index="2"]'))
+  await close('music')
+  console.log('✓ Music · mute, seek, keyboard, corrupt file and removal')
+  await open('video')
+  assert.equal(await p.locator('.video video').evaluate((v) => v.playbackRate), 1)
+  await p.locator('.video select').selectOption('1.5')
+  const clip = p.locator('.video [data-index="1"]')
+  await clip.press('Enter')
+  await focused(clip)
+  await p.waitForFunction(() => document.querySelector('.video video').currentTime > 0.1)
+  assert.equal(await p.locator('.video video').evaluate((v) => v.playbackRate), 1.5)
+  await p.locator('.video [data-action=catalog]').press('Enter')
+  assert(await p.locator('.video .playlist').isHidden())
+  await close('video')
+  console.log('✓ Video · speed, track focus, catalog')
+  await open('notes')
+  const notes = p.frameLocator('[data-window="notes"] iframe')
+  await notes.locator('textarea').fill('Заметка')
+  await notes.getByText('Сохранено').waitFor()
+  await close('notes')
+  await open('notes')
+  assert.equal(await notes.locator('textarea').inputValue(), 'Заметка')
+  await close('notes')
+  console.log('✓ Notes · save and reopen')
+  await open('monitor')
+  const sort = p.locator('.monitor [data-sort=name]')
+  await sort.press('Enter')
+  assert.match(await sort.getAttribute('aria-label'), /по возрастанию/)
+  await sort.press('Enter')
+  assert.match(await sort.getAttribute('aria-label'), /по убыванию/)
+  const search = p.locator('.monitor input')
+  await search.fill('no-such-process-1234')
+  await p.locator('.monitor').getByText('Ничего не найдено').waitFor()
+  await search.fill('monitor')
+  const row = p.locator('.monitor [data-process=monitor] [data-action=show]')
+  await row.focus()
+  await p.waitForTimeout(1700)
+  await focused(row)
+  await close('monitor')
+  console.log('✓ Monitor · sorting, empty result, focus during refresh')
+  assert.deepEqual(errors, [])
+} finally {
+  await browser?.close()
+  await server?.close()
+}
